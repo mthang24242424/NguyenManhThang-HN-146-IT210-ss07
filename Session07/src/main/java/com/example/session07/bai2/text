@@ -1,0 +1,8 @@
+Phần 1 – Phân tích logic
+- Việc lặp lại đoạn code model.addAttribute("categories", ...) ở cả 3 hàm GET đang vi phạm nguyên tắc DRY (Don't Repeat Yourself)
+
+- Nếu sau này mở rộng ra 20 trang giao diện đều cần danh sách "Nhóm món ăn", bạn sẽ phải copy-paste cùng một đoạn code 20 lần.
+Rủi ro:
+    - Khó bảo trì: Nếu cần thêm một nhóm món mới (ví dụ: “Khai vị”), bạn phải sửa ở 20 chỗ.
+    - Dễ sai sót: Có thể quên sửa ở một số trang, dẫn đến dữ liệu không đồng bộ.
+    - Controller phình to: Mất tính gọn gàng, khó đọc và khó mở rộng.

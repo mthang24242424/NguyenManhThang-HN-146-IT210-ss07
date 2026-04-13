@@ -1,0 +1,16 @@
+Phân tích:
+1) Tên cửa hàng bị null
+- Trong POJO: private String name -> String sẽ bind dữ liệu từ Form dựa trên name của input
+- Trong HTML: <input type="text" name="restaurantName" />
+→ khác tên (restaurantName ≠ name).
+- Kết quả: Spring không tìm thấy field tương ứng, nên profile.getName() luôn null.
+2) Checkbox Active không hoạt động đúng
+- POJO: private boolean active;
+- HTML: <input type="checkbox" name="active" value="MỞ_CỬA" />
+- Vấn đề: Spring mong nhận giá trị "true" hoặc "false" (hoặc "on" khi checked).
+Nhưng ở đây lại gán value="MỞ_CỬA".
+Khi unchecked thì không gửi gì, khi checked thì gửi "MỞ_CỬA"
+→ không parse được sang boolean.
+- Kết quả: luôn sai hoặc không khớp logic.
+
+

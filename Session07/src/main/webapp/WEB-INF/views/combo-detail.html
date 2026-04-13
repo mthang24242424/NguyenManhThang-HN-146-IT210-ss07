@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Chi tiết Combo</title></head>
+<body>
+<h2>Chi tiết Combo</h2>
+<p th:text="${message}"></p>
+<p>Món ăn: <span th:text="${combo.itemList}"></span></p>
+<p>Banner: <span th:text="${combo.bannerPath}"></span></p>
+<img th:src="@{${combo.bannerPath}}" alt="Banner"/>
+</body>
+</html>

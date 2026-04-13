@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Upload Food</title>
+</head>
+<body>
+<h2>Upload món ăn</h2>
+<form th:action="@{/food/submit}" method="post" enctype="multipart/form-data">
+  <label>Tên món:</label>
+  <input type="text" name="name"/>
+  <br/>
+  <label>Ảnh:</label>
+  <input type="file" name="file"/>
+  <br/>
+  <button type="submit">Upload</button>
+</form>
+</body>
+</html>

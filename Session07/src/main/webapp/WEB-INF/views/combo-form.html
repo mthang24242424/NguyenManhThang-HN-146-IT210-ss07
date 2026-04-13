@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Siêu Combo</title></head>
+<body>
+<h2>Tạo Siêu Combo</h2>
+<form th:action="@{/combo/submit}" method="post" enctype="multipart/form-data">
+    <label>Chọn món:</label><br/>
+    <input type="checkbox" name="items" value="Phở"/> Phở <br/>
+    <input type="checkbox" name="items" value="Bún"/> Bún <br/>
+    <input type="checkbox" name="items" value="Nem"/> Nem <br/>
+    <input type="checkbox" name="items" value="Chả"/> Chả <br/>
+    <br/>
+    <label>Banner:</label>
+    <input type="file" name="banner"/>
+    <br/><br/>
+    <button type="submit">Tạo Combo</button>
+</form>
+<p th:text="${message}"></p>
+</body>
+</html>
